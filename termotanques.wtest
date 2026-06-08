@@ -1,0 +1,44 @@
+import termotanques.*
+
+describe "Tests de Termotanques" {
+    test "Ecotermo" {
+        var termotanque1 = new Ecotermo( tipoCapacidad = 0 )
+        var termotanque2 = new Ecotermo( tipoCapacidad = 1 )
+
+        assert.equals("ecotermo", termotanque1.modelo())
+        assert.equals(60, termotanque1.capacidad())
+        assert.equals("ecotermo", termotanque2.modelo())
+        assert.equals(90, termotanque2.capacidad())
+        assert.equals(2, termotanque1.eficiencia())
+        assert.equals(6000, termotanque1.consumo())
+        assert.equals(electricidad, termotanque1.tipoCombustible())
+    }
+    test "Platinum Plus" {
+        var termotanque = new PlatinumPlus( tipoCapacidad = 0 )
+
+        assert.equals("platinumPlus", termotanque.modelo())
+        assert.equals(200, termotanque.capacidad())
+        assert.equals(7, termotanque.eficiencia())
+        assert.equals(2100, termotanque.consumo()) 
+        //assert.equals(gas, termotanque.tipoCombustible())
+    }
+    test "Solarwin" {
+        var termotanque = new Solarwin( tipoCapacidad = 0 )
+
+        assert.equals("solarwin", termotanque.modelo())
+        assert.equals(85, termotanque.capacidad())
+        assert.equals(6, termotanque.eficiencia())
+        assert.equals(600, termotanque.consumo()) 
+        //assert.equals(gas, termotanque.tipoCombustible())
+    }
+
+    test "El impresionante Bombatron Big" {
+        var termotanque = new BombatronBig( tipoCapacidad = 0 )
+
+        assert.equals("Bombatron Big", termotanque.modelo())
+        assert.equals(25000, termotanque.capacidad())
+        assert.equals(5, termotanque.eficiencia())
+        assert.equals(25000000000, termotanque.consumo()) 
+        //assert.equals(gas, termotanque.tipoCombustible())
+    }
+}
